@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # サンプルケースでテスト:  t [main.py | 問題ディレクトリ]
+# 既定は PyPy。ATCODER_PY=cpython で CPython を使う
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 source "$repo/scripts/_taskdir.sh"
 dir="$(taskdir "${1:-.}")"
 cd "$dir"
-oj t -c "$repo/.venv/bin/python main.py" -d ./tests/
+if [ "${ATCODER_PY:-pypy}" = cpython ]; then
+  py="$repo/.venv/bin/python"
+else
+  py="$repo/.venv-pypy/bin/python"
+fi
+oj t -c "$py main.py" -d ./tests/
